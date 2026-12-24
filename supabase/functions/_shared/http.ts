@@ -1,4 +1,4 @@
-const origins = new Set(["https://nandanpraveen.github.io", "http://localhost:3000", "http://127.0.0.1:3000", "http://127.0.0.1:3100", "http://127.0.0.1:3300"]);
+const origins = new Set(["https://nandanpraveen.github.io", "http://localhost:3000", "http://127.0.0.1:3000", "http://127.0.0.1:3100", "http://127.0.0.1:3300", ...(Deno.env.get("ARCHRIDE_ALLOWED_ORIGINS") ?? "").split(",").map(origin => origin.trim()).filter(Boolean)]);
 export function cors(request: Request) {
   const origin=request.headers.get("origin")??"";
   return {"access-control-allow-origin":origins.has(origin)?origin:"https://nandanpraveen.github.io","access-control-allow-headers":"authorization, apikey, content-type, x-client-info","access-control-allow-methods":"GET, HEAD, POST, OPTIONS","access-control-expose-headers":"Retry-After, Content-Range, X-ArchRide-Cache","vary":"Origin","cache-control":"no-store"};

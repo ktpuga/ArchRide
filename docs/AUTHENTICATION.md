@@ -35,6 +35,11 @@ Unverified email accounts do not establish verified identity or prevent multiple
 - Store the Google client secret only in server/provider configuration. Never use `NEXT_PUBLIC_` for secrets, and never commit downloaded credentials.
 - Keep anonymous sign-in disabled and refresh-token rotation enabled. Email confirmation is disabled by explicit owner request; email change protections and existing TOTP settings remain enabled.
 
+To serve the app from another domain, such as `https://archride.ugaktp.com`:
+
+1. Set the Edge Function secret: `supabase secrets set ARCHRIDE_ALLOWED_ORIGINS=https://archride.ugaktp.com --project-ref <project-ref>`. Separate multiple origins with commas and omit trailing slashes.
+2. Add `https://archride.ugaktp.com/auth/callback/**` to the Auth redirect URLs in the Supabase dashboard.
+
 `supabase config push` applies the entire configuration immediately in this agent environment. It has no dry-run flag. Compare all local settings to the hosted configuration before using it; use targeted provider changes where possible. Preserve unrelated service settings.
 
 Google provider configuration uses `ARCHRIDE_GOOGLE_CLIENT_SECRET` only during an intentional configuration push. Keep its value in secure provider configuration, never source or frontend assets. The initial provider push changed only Google enablement/client credentials; email settings and other services were unchanged. Home and privacy URLs point to the production `/archride/` site. No sensitive/restricted Google scopes are configured.
